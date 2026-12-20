@@ -1,37 +1,37 @@
 import type { YearCommittee } from '@/types/committee';
 
-import mrunaliMam from '@/src/assets/committee/2026-27/faculty&leadership/mrunali-pawar.png';
-import bhiseMam from '@/src/assets/committee/2026-27/faculty&leadership/bhise-mam.png';
-import adityaImg from '@/src/assets/committee/2025-26/core/aditya-ahirrao.png';
-import ayushiImg from '@/src/assets/committee/2025-26/core/ayushi-deore.svg';
-import vedantImg from '@/src/assets/committee/2025-26/core/vedant-sonawane.svg';
-import ishaniImg from '@/src/assets/committee/2025-26/core/ishani-mukewar.svg';
-import jeetImg from '@/src/assets/committee/2025-26/core/jeet-patil.svg';
-import monishImg from '@/src/assets/committee/2025-26/core/monish-patil.svg';
-import sanskrutiImg from '@/src/assets/committee/2025-26/core/sanskruti-gite.svg';
-import pranitaImg from '@/src/assets/committee/2025-26/core/pranita-patil.svg';
+const mrunaliMam = '/images/committee/2026-27/faculty&leadership/mrunali-pawar.webp';
+const bhiseMam = '/images/committee/2026-27/faculty&leadership/bhise-mam.webp';
+const adityaImg = '/images/committee/2025-26/core/aditya-ahirrao.webp';
+const ayushiImg = '/images/committee/2025-26/core/ayushi-deore.webp';
+const vedantImg = '/images/committee/2025-26/core/vedant-sonawane.webp';
+const ishaniImg = '/images/committee/2025-26/core/ishani-mukewar.webp';
+const jeetImg = '/images/committee/2025-26/core/jeet-patil.webp';
+const monishImg = '/images/committee/2025-26/core/monish-patil.webp';
+const sanskrutiImg = '/images/committee/2025-26/core/sanskruti-gite.webp';
+const pranitaImg = '/images/committee/2025-26/core/pranita-patil.webp';
 
-import shrimantImg from '@/src/assets/committee/2025-26/technical/shrimant-marathe.svg';
-import omcImg from '@/src/assets/committee/2025-26/technical/om-chaudhari.jpeg';
-import piyushImg from '@/src/assets/committee/2025-26/technical/piyush-shendge.png';
-import rajanImg from '@/src/assets/committee/2025-26/technical/rajan-udapure.svg';
+const shrimantImg = '/images/committee/2025-26/technical/shrimant-marathe.webp';
+const omcImg = '/images/committee/2025-26/technical/om-chaudhari.webp';
+const piyushImg = '/images/committee/2025-26/technical/piyush-shendge.webp';
+const rajanImg = '/images/committee/2025-26/technical/rajan-udapure.webp';
 
-import dishaImg from '@/src/assets/committee/2025-26/editorial/disha-kapse.svg';
-import madhuraImg from '@/src/assets/committee/2025-26/editorial/madhura-katti.svg';
-import zaweriyaImg from '@/src/assets/committee/2025-26/editorial/zaweriya-khan.svg';
+const dishaImg = '/images/committee/2025-26/editorial/disha-kapse.webp';
+const madhuraImg = '/images/committee/2025-26/editorial/madhura-katti.webp';
+const zaweriyaImg = '/images/committee/2025-26/editorial/zaweriya-khan.webp';
 
-import atharvaImg from '@/src/assets/committee/2025-26/events/atharva-kulkarni.svg';
-import omImg from '@/src/assets/committee/2025-26/events/om-patil.svg';
-import kshitijaImg from '@/src/assets/committee/2025-26/events/kshitija-daware.svg';
-import nehaImg from '@/src/assets/committee/2025-26/events/neha-bhamare.svg';
-import parthImg from '@/src/assets/committee/2025-26/events/parth-waje.svg';
-import sahilImg from '@/src/assets/committee/2025-26/events/sahil-batheja.svg';
+const atharvaImg = '/images/committee/2025-26/events/atharva-kulkarni.webp';
+const omImg = '/images/committee/2025-26/events/om-patil.webp';
+const kshitijaImg = '/images/committee/2025-26/events/kshitija-daware.webp';
+const nehaImg = '/images/committee/2025-26/events/neha-bhamare.webp';
+const parthImg = '/images/committee/2025-26/events/parth-waje.webp';
+const sahilImg = '/images/committee/2025-26/events/sahil-batheja.webp';
 
-import riyaImg from '@/src/assets/committee/2025-26/creative/riya-sequeira.svg';
-import swaradaImg from '@/src/assets/committee/2025-26/creative/swarada-joshi.svg';
-import shravaniImg from '@/src/assets/committee/2025-26/creative/shravani-bhagwat.svg';
-import prashantImg from '@/src/assets/committee/2025-26/creative/prashant-deokar.svg';
-import siddharthImg from '@/src/assets/committee/2025-26/creative/siddharth-wade.svg';
+const riyaImg = '/images/committee/2025-26/creative/riya-sequeira.webp';
+const swaradaImg = '/images/committee/2025-26/creative/swarada-joshi.webp';
+const shravaniImg = '/images/committee/2025-26/creative/shravani-bhagwat.webp';
+const prashantImg = '/images/committee/2025-26/creative/prashant-deokar.webp';
+const siddharthImg = '/images/committee/2025-26/creative/siddharth-wade.webp';
 
 export const committee2025_26: YearCommittee = {
   year: '2025-26',
