@@ -11,8 +11,6 @@ interface SmoothScrollProps {
 
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname();
-  // The committee directory uses native scrolling and anchors, with no animation loop.
-  if (pathname === '/committee') return <>{children}</>;
 
   return (
     <ReactLenis
@@ -21,6 +19,10 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         lerp: 0.1,
         duration: 1.2,
         smoothWheel: true,
+        autoRaf: true,
+        respectReducedMotion: true,
+        // Lenis honours the sections' scroll-margin, keeping headings below the navbar.
+        anchors: pathname === '/committee',
       }}
     >
       {children}
