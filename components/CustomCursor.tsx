@@ -1,12 +1,16 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function CustomCursor() {
+  const pathname = usePathname();
+  const useNativeCursor = pathname === '/committee';
   const cursorRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
+    if (useNativeCursor) return;
     // Only enable on devices with hover and fine pointer (mouse/trackpad)
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!isFinePointer) return;
@@ -114,7 +118,9 @@ export default function CustomCursor() {
       document.documentElement.classList.remove('custom-cursor-active');
       if (animId) cancelAnimationFrame(animId);
     };
-  }, []);
+  }, [useNativeCursor]);
+
+  if (useNativeCursor) return null;
 
   return (
     <div
