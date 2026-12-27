@@ -1,7 +1,8 @@
 import type { Event } from '@/types/events';
-import sharkverseImg from '@/src/assets/genesis/sharkverse1.jpg';
-import escapeMatrixImg from '@/src/assets/genesis/escape1.jpg';
-import bidnBuildImg from '@/src/assets/genesis/bidnbuild1.jpg';
+
+const sharkverseImg = '/images/events/genesis/sharkverse1.webp';
+const escapeMatrixImg = '/images/events/genesis/escape1.webp';
+const bidnBuildImg = '/images/events/genesis/bidnbuild1.webp';
 
 export const events: Event[] = [
   {

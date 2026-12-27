@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
@@ -131,17 +132,20 @@ export default function PastEventsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {pastEvents.map((event) => (
+              {pastEvents.map((event, index) => (
                 <div
                   key={event.id}
-                  className="group bg-[#0a0a0a] border border-white/15 hover:border-white/40 transition-all duration-300"
+                  className="group bg-[#0a0a0a] border border-white/15 hover:border-white/40 transition-colors duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_420px]"
                 >
-                  <div className="aspect-video w-full overflow-hidden border-b border-white/10">
-                    <img
+                  <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-neutral-900">
+                    <Image
                       src={resolveSrc(event.coverImage)}
                       alt={event.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-102"
+                      fill
+                      priority={index < 3}
+                      loading={index < 3 ? undefined : 'lazy'}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                     />
                   </div>
 

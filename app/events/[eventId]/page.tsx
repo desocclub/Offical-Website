@@ -1,6 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
+import CyberSabha2View from '@/components/events/cybersabha2/CyberSabha2View';
 import { pastEvents, getPastEventById } from '@/lib/data/pastEventsData';
 import { resolveSrc } from '@/lib/imageUtils';
 
@@ -53,6 +55,18 @@ export default async function PastEventDetailPage({ params }: PageProps) {
     );
   }
 
+  if (event.id === 'cybersabha-2') {
+    return (
+      <div className="min-h-screen bg-[#e9e2d5]">
+        <Navbar />
+        <main>
+          <CyberSabha2View />
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-black">
       <Navbar />
@@ -73,13 +87,16 @@ export default async function PastEventDetailPage({ params }: PageProps) {
             <span>Back to Past Events</span>
           </Link>
 
-          <div className="overflow-hidden rounded-3xl border border-red-500/20 bg-black/40 backdrop-blur-xl shadow-[0_0_35px_rgba(185,28,28,0.18)]">
+          <div className="overflow-hidden rounded-3xl border border-red-500/20 bg-[#0a0a0a]/95 shadow-[0_0_35px_rgba(185,28,28,0.18)]">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="h-full">
-                <img
+              <div className="relative min-h-72 aspect-video lg:aspect-auto w-full bg-neutral-900">
+                <Image
                   src={resolveSrc(event.coverImage)}
                   alt={event.title}
-                  className="h-full w-full object-cover min-h-72"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
               </div>
               <div className="p-6 sm:p-8 lg:p-10">
@@ -104,12 +121,15 @@ export default async function PastEventDetailPage({ params }: PageProps) {
               {event.gallery.map((img, index) => (
                 <div
                   key={`${event.id}-${index}`}
-                  className="group overflow-hidden rounded-2xl border border-red-500/20 bg-black/40 transition duration-300 hover:scale-[1.02] hover:border-red-400/40"
+                  className="group relative h-56 w-full overflow-hidden rounded-2xl border border-red-500/20 bg-neutral-900 transition-colors duration-200 hover:border-red-400/40 [content-visibility:auto] [contain-intrinsic-size:auto_224px]"
                 >
-                  <img
+                  <Image
                     src={resolveSrc(img)}
                     alt={`${event.title} ${index + 1}`}
-                    className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                   />
                 </div>
               ))}
