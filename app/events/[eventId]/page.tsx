@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
+import CyberSabha2View from '@/components/events/cybersabha2/CyberSabha2View';
 import { pastEvents, getPastEventById } from '@/lib/data/pastEventsData';
 import { resolveSrc } from '@/lib/imageUtils';
 
@@ -48,6 +49,18 @@ export default async function PastEventDetailPage({ params }: PageProps) {
           >
             Back to Past Events
           </Link>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (event.id === 'cybersabha-2') {
+    return (
+      <div className="min-h-screen bg-[#e9e2d5]">
+        <Navbar />
+        <main>
+          <CyberSabha2View />
         </main>
         <Footer />
       </div>
