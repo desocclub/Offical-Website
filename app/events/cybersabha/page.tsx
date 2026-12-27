@@ -1,8 +1,9 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/navigation/Navbar';
 import Footer from '@/components/navigation/Footer';
-import cyberSabhaFlyer from '@/src/assets/cybersabha.jpeg';
-import resolveSrc from '@/lib/imageUtils';
+
+const flyerSrc = '/images/events/cybersabha.webp';
 
 export const metadata = {
   title: 'CyberSabha 2.0 — DESOC',
@@ -45,15 +46,13 @@ const EditorialHeading = ({ eyebrow, title, description, align = 'left' }: Edito
 );
 
 export default function CyberSabhaPage() {
-  const flyerSrc = resolveSrc(cyberSabhaFlyer);
-
   return (
     <div className="min-h-screen bg-[#e9e5dc] text-[#17120f]" style={{ fontFamily: "'Roboto Condensed', system-ui, sans-serif" }}>
       <Navbar />
 
       <main className="pt-16 sm:pt-20">
         <section className="relative isolate min-h-[48rem] overflow-hidden bg-[#11100e] px-4 pb-20 pt-28 text-[#f5f0e7] sm:px-6 lg:px-8">
-          <img src={flyerSrc} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-30 h-full w-full object-cover object-center opacity-35 grayscale contrast-125 brightness-75 mix-blend-screen" />
+          <Image src={flyerSrc} alt="" aria-hidden="true" fill priority sizes="100vw" className="pointer-events-none -z-30 object-cover object-center opacity-35 grayscale contrast-125 brightness-75 mix-blend-screen" />
           <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(10,9,7,0.99)_0%,rgba(10,9,7,0.94)_38%,rgba(10,9,7,0.52)_100%)]" />
           <div className="pointer-events-none absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:48px_48px]" />
           <div className="pointer-events-none absolute -right-36 top-28 -z-10 h-96 w-96 rounded-full border border-red-500/25 shadow-[0_0_120px_rgba(185,28,28,0.34)]" />
@@ -82,7 +81,7 @@ export default function CyberSabhaPage() {
               <div className="absolute -inset-4 border border-[#f2e8d7]/15" />
               <div className="relative overflow-hidden border border-[#f2e8d7]/50 bg-[#e9e5dc] p-2 text-[#17120f] shadow-[0_25px_70px_rgba(0,0,0,0.45)]">
                 <div className="relative h-72 overflow-hidden border border-[#17120f] bg-[#17120f]">
-                  <img src={flyerSrc} alt="" aria-hidden="true" className="h-full w-full object-cover object-center grayscale contrast-125" />
+                  <Image src={flyerSrc} alt="" aria-hidden="true" fill priority sizes="(max-width: 1024px) 0px, 384px" className="object-cover object-center grayscale contrast-125" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.1),rgba(0,0,0,0.62))]" />
                   <div className="absolute bottom-0 left-0 right-0 p-5 text-[#f5f1e9]"><span className="text-[10px] font-bold uppercase tracking-[0.3em] text-red-300">Assembly dossier</span><p className="mt-2 font-serif text-3xl font-black uppercase leading-none">Digital<br />Frontier</p></div>
                 </div>
@@ -94,7 +93,7 @@ export default function CyberSabhaPage() {
             </aside>
           </div>
 
-          <div className="absolute bottom-6 left-0 right-0 overflow-hidden border-y border-[#f2e8d7]/20 bg-black/30 py-2.5 backdrop-blur-sm">
+          <div className="absolute bottom-6 left-0 right-0 overflow-hidden border-y border-[#f2e8d7]/20 bg-black/75 py-2.5">
             <div className="flex min-w-max justify-center gap-8 px-4 text-[10px] font-bold uppercase tracking-[0.24em] text-[#e8dfd0] sm:gap-14 sm:text-xs">
               {['Ethics', 'Data', 'Growth', 'Future', 'Ethics', 'Data', 'Growth', 'Future'].map((item, index) => <span key={`${item}-${index}`} className="flex items-center gap-3"><span className="h-1.5 w-1.5 rounded-full bg-red-500" />{item}</span>)}
             </div>
